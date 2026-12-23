@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kahve Dükkanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <section id="menu" class="screen">
+      <div class="menu-copy">
+        <p class="eyebrow">90 saniyelik vardiya</p>
+        <h1>Kahve Dükkanı</h1>
+        <p class="lead">
+          Gelen müşterinin siparişine göre kahve, süt ve şurubu bardağa ekle.
+          Doğru bardağı sabır bitmeden servis et; hızlı ve arka arkaya doğru
+          servisler puanı yükseltir.
+        </p>
+        <ul class="rules">
+          <li>Müşteri kartına tıkla, tarifindeki malzemeleri seç.</li>
+          <li>Fazla ya da eksik malzeme yanlış servistir, kombo bozulur.</li>
+          <li>Sabır çubuğu biten müşteri gider.</li>
+        </ul>
+        <div class="menu-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">Vardiyaya başla</button>
+          <p class="best-line">Rekor <strong id="menu-best">0</strong></p>
+        </div>
+        <p class="keys menu-keys">
+          <span><kbd>1</kbd> Kahve</span>
+          <span><kbd>2</kbd> Süt</span>
+          <span><kbd>3</kbd>–<kbd>6</kbd> Şurup</span>
+          <span><kbd>Enter</kbd> Servis</span>
+          <span><kbd>⌫</kbd> Temizle</span>
+        </p>
+      </div>
+      <div class="menu-art" aria-hidden="true">
+        <div class="steam steam-lg"><span></span><span></span><span></span></div>
+        <svg class="cup cup-lg" viewBox="0 0 160 180">
+          <ellipse class="saucer" cx="78" cy="164" rx="62" ry="10" />
+          <path class="handle" d="M116 62 h14 a20 20 0 0 1 0 40 h-12" />
+          <path class="cup-body" d="M44 38 h76 l-12 110 H56 Z" />
+          <path class="liquid-sample" d="M52 86 h60 l-7 58 H58 Z" />
+          <path class="cup-shine" d="M62 48 l-6 92" />
+        </svg>
+      </div>
+    </section>
+
+    <section id="play" class="screen is-hidden">
+      <header class="hud">
+        <div class="brand">
+          <p class="eyebrow">Vardiya</p>
+          <h1>Kahve Dükkanı</h1>
+        </div>
+        <div class="hud-stats">
+          <div class="stat">
+            <span>Süre</span>
+            <strong id="time-text">1:30</strong>
+          </div>
+          <div class="stat">
+            <span>Puan</span>
+            <strong id="score-text">0</strong>
+          </div>
+          <div class="stat">
+            <span>Kombo</span>
+            <strong id="combo-text">x0</strong>
+          </div>
+          <div class="stat">
+            <span>Servis</span>
+            <strong id="served-text">0</strong>
+          </div>
+        </div>
+        <button id="btn-mute" class="btn btn-ghost" type="button" aria-pressed="false">Ses açık</button>
+      </header>
+
+      <div class="layout">
+        <aside class="panel customers-panel">
+          <div class="panel-head">
+            <h2>Müşteriler</h2>
+            <span id="queue-count" class="queue-count">0</span>
+          </div>
+          <div id="customers" class="customers"></div>
+        </aside>
+
+        <section class="panel counter">
+          <div class="counter-top">
+            <div class="order">
+              <p class="eyebrow" id="order-who">Sipariş</p>
+              <h2 id="order-name">Müşteri bekleniyor</h2>
+              <div id="order-chips" class="chips"></div>
+            </div>
+            <div class="cup-wrap">
+              <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+              <svg class="cup" viewBox="0 0 160 180" role="img" aria-label="Bardak">
+                <ellipse class="saucer" cx="78" cy="164" rx="60" ry="10" />
+                <path class="handle" d="M116 60 h14 a20 20 0 0 1 0 40 h-12" />
+                <clipPath id="liquid-clip">
+                  <path d="M50 46 h64 l-9 98 H58 Z" />
+                </clipPath>
+                <path class="cup-body" d="M46 40 h72 l-11 108 H56 Z" />
+                <g id="liquid" clip-path="url(#liquid-clip)"></g>
+                <path class="cup-shine" d="M64 50 l-6 90" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="cup-readout">
+            <p class="eyebrow">Bardak</p>
+            <div id="cup-chips" class="chips"></div>
+          </div>
+
+          <div class="ingredient-groups">
+            <div>
+              <p class="eyebrow">Taban</p>
+              <div class="base-row">
+                <button type="button" class="ing" data-ing="kahve">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Kahve</span>
+                  <kbd>1</kbd>
+                </button>
+                <button type="button" class="ing" data-ing="sut">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Süt</span>
+                  <kbd>2</kbd>
+                </button>
+              </div>
+            </div>
+            <div>
+              <p class="eyebrow">Şurup</p>
+              <div class="syrup-row">
+                <button type="button" class="ing" data-ing="vanilya">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Vanilya</span>
+                  <kbd>3</kbd>
+                </button>
+                <button type="button" class="ing" data-ing="karamel">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Karamel</span>
+                  <kbd>4</kbd>
+                </button>
+                <button type="button" class="ing" data-ing="cikolata">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Çikolata</span>
+                  <kbd>5</kbd>
+                </button>
+                <button type="button" class="ing" data-ing="findik">
+                  <span class="swatch"></span>
+                  <span class="ing-name">Fındık</span>
+                  <kbd>6</kbd>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="btn-clear" class="btn btn-ghost" type="button">Temizle</button>
+            <button id="btn-serve" class="btn btn-primary" type="button">Servis et</button>
+          </div>
+          <p id="hint" class="hint" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="over" class="screen is-hidden">
+      <p class="eyebrow" id="over-kicker">Vardiya bitti</p>
+      <h1 id="over-rank">Çırak barista</h1>
+      <p class="over-score"><strong id="over-score">0</strong> puan</p>
+      <dl class="stats">
+        <div><dt>Servis</dt><dd id="over-served">0</dd></div>
+        <div><dt>Kaçan</dt><dd id="over-missed">0</dd></div>
+        <div><dt>Yanlış</dt><dd id="over-wrong">0</dd></div>
+        <div><dt>İsabet</dt><dd id="over-accuracy">0%</dd></div>
+        <div><dt>En iyi kombo</dt><dd id="over-combo">x0</dd></div>
+        <div><dt>Rekor</dt><dd id="over-best">0</dd></div>
+      </dl>
+      <div class="menu-actions">
+        <button id="btn-again" class="btn btn-primary" type="button">Yeniden oyna</button>
+        <button id="btn-menu" class="btn btn-ghost" type="button">Menü</button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
